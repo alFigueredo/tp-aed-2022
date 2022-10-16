@@ -35,12 +35,18 @@ ostream& operator << (ostream &os, Pizza& p)
 	return os;
 }
 
-template <typename T> void mostrar(Nodo<T>* lista)
+template <typename T> void mostrar(Nodo<T> *lista[], int orden=0)
 {
-	while (lista != nullptr) {
-		cout << lista->dato << endl;
-		lista = lista->sig;
+	Nodo<T> *aux = lista[orden];
+	cout << "{ ";
+	while (aux != nullptr)
+	{
+		cout << aux->dato;
+		aux = aux->sig;
+		if (aux != nullptr)
+			cout << ", ";
 	}
+	cout << " }" << endl;
 }
 
 template <typename T> T* buscar_lineal(T clave, Nodo<T>* lista, int (*criterio)(T, T))
@@ -55,21 +61,21 @@ template <typename T> T* buscar_lineal(T clave, Nodo<T>* lista, int (*criterio)(
 
 int main()
 {
-	Nodo<int> *pila = nullptr;
-	//pop(pila);//provoco error para ver como funciona
+	Nodo<int> *pila[2] {};
 	push(pila, 1);
 	push(pila, 2);
 	push(pila, 3);
 	cout << "Pila (1 2 3)" << endl;
 	mostrar(pila);
 	cout << endl << "Eliminamos" << endl;
-	while (pila != nullptr)
+	while (pila[0] != nullptr)
 		cout << pop(pila) << endl;
+
 	cout << endl << "Confirmamos pila vacía:" << endl;
-	mostrar(pila);
+	mostrar(pila, 1);
 	cout << "fin mostrar pila" << endl;
 	cout << "-----------------" << endl;
-
+	/*
 	Nodo<string> *cola = nullptr;
 	agregar(cola, "uno"s);
 	agregar(cola, "dos"s);
@@ -119,5 +125,6 @@ int main()
 			cout << pizzaClave.gusto << " NO está en la lista" << endl;
 		cout << "Ingrese el nombre a buscar: ";
 	}
+	*/
 	return EXIT_SUCCESS;
 }

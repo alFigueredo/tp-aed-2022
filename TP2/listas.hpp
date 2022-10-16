@@ -6,25 +6,32 @@ template <typename T> struct Nodo {
 	Nodo<T>* sig; // puntero al siguiente nodo
 };
 
-template <typename T> void push(Nodo<T>* &pila, T valor)
+template <typename T> void push(Nodo<T>* pila[2], T valor)
 {
 	Nodo<T>* nuevo = new Nodo<T>;
 	nuevo->dato = valor;
-	nuevo->sig = pila;
-	pila = nuevo;
+	nuevo->sig = pila[0];
+	pila[0] = nuevo;
+	if (pila[1]==nullptr)
+		pila[1] = pila[0];
 }
 
-template <typename T> T pop(Nodo<T>* &pila)
+template <typename T> T pop(Nodo<T>* pila[2])
 {
-	if (pila == nullptr) {
+	if (pila[0] == nullptr) {
 		std::cout << "Error: pop en pila vacia" << std::endl;
 		exit(EXIT_FAILURE);
 		//modo no recomendado de terminar, en particular si uso objetos
 	}
-	T valor = pila->dato;
-	Nodo<T>* aux_elim = pila;
-	pila = pila->sig;
-	delete aux_elim;
+	T valor = pila[0]->dato;
+	Nodo<T>* aux_elim1 = pila[0];
+	pila[0] = pila[0]->sig;
+	delete aux_elim1;
+	if (pila[0]==nullptr) {
+		Nodo<T>* aux_elim2 = pila[1];
+		pila[1] = pila[0];
+		delete aux_elim2;
+	}
 	return valor;
 }
 
