@@ -35,9 +35,9 @@ ostream& operator << (ostream &os, Pizza& p)
 	return os;
 }
 
-template <typename T> void mostrar(Nodo<T> *lista[], int orden=0)
+template <typename T> void mostrar(Lista<T>* lista, int orden=0)
 {
-	Nodo<T> *aux = lista[orden];
+	Nodo<T> *aux = orden==0 ? lista->cabeza : lista->cola;
 	cout << "{ ";
 	while (aux != nullptr)
 	{
@@ -61,18 +61,18 @@ template <typename T> T* buscar_lineal(T clave, Nodo<T>* lista, int (*criterio)(
 
 int main()
 {
-	Nodo<int> *pila[2] {};
+	Lista<int>* pila = new Lista<int>;
 	push(pila, 1);
 	push(pila, 2);
 	push(pila, 3);
 	cout << "Pila (1 2 3)" << endl;
 	mostrar(pila);
 	cout << endl << "Eliminamos" << endl;
-	while (pila[0] != nullptr)
+	while (pila->cabeza != nullptr)
 		cout << pop(pila) << endl;
 
 	cout << endl << "Confirmamos pila vacía:" << endl;
-	mostrar(pila, 1);
+	mostrar(pila);
 	cout << "fin mostrar pila" << endl;
 	cout << "-----------------" << endl;
 	/*
