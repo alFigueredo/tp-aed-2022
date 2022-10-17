@@ -6,7 +6,7 @@ template <typename T> struct Nodo {
 	Nodo<T>* sig; // puntero al siguiente nodo
 };
 
-template <typename T> void push(Nodo<T>* pila[2], T valor)
+template <typename T> void push(Nodo<T>* pila[], T valor)
 {
 	Nodo<T>* nuevo = new Nodo<T>;
 	nuevo->dato = valor;
@@ -16,7 +16,7 @@ template <typename T> void push(Nodo<T>* pila[2], T valor)
 		pila[1] = pila[0];
 }
 
-template <typename T> T pop(Nodo<T>* pila[2])
+template <typename T> T pop(Nodo<T>* pila[])
 {
 	if (pila[0] == nullptr) {
 		std::cout << "Error: pop en pila vacia" << std::endl;
@@ -35,18 +35,29 @@ template <typename T> T pop(Nodo<T>* pila[2])
 	return valor;
 }
 
-template <typename T> void agregar(Nodo<T>*& cola, T valor)
+template <typename T> void agregar(Nodo<T> *cola[], T valor)
 {
-	Nodo<T>* nuevo = new Nodo<T>;
-	nuevo->dato = valor;
-	nuevo->sig = nullptr;
-	if (cola == nullptr) {
-		cola = nuevo;
-	} else {
-		Nodo<T>* aux = cola;
-		while (aux->sig != nullptr) //mientras que no sea el último
-			aux = aux->sig;  //avanzo al siguiente
+	Nodo<T> *nuevo = new Nodo<T>;
+	nuevo->dato  = valor;
+	nuevo ->sig = nullptr;
+
+	if( cola[0] == nullptr )
+	{
+		cola[0] = nuevo;
+		if( cola[1] == nullptr )
+		{
+			cola[1] = cola[0];
+		}
+	}
+	else
+	{
+		Nodo<T> *aux = cola[0];
+		while( aux->sig != nullptr )
+		{
+			aux = aux->sig;
+		}
 		aux->sig = nuevo;
+		cola[2] = aux->sig;
 	}
 }
 
