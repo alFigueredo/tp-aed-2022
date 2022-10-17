@@ -1,6 +1,5 @@
 #include <iostream>
 #include "listas.hpp"
-
 using namespace std;
 
 struct Pizza {
@@ -49,12 +48,12 @@ template <typename T> void mostrar(Nodo<T> *lista[], int orden=0)
 	cout << " }" << endl;
 }
 
-template <typename T> T* buscar_lineal(T clave, Nodo<T>* lista, int (*criterio)(T, T))
+template <typename T> T* buscar_lineal(T clave, Nodo<T>* lista[2], int (*criterio)(T, T))
 {
 	while (lista != nullptr) {
-		if (criterio(lista->dato, clave) == 0)
-			return &lista->dato;
-		lista = lista->sig;
+		if (criterio(lista[0]->dato, clave) == 0)
+			return &lista[0]->dato;
+		lista[0] = lista[0]->sig;
 	}
 	return nullptr;
 }
@@ -67,6 +66,7 @@ int main()
 	push(pila, 3);
 	cout << "Pila (1 2 3)" << endl;
 	mostrar(pila);
+
 	cout << endl << "Eliminamos" << endl;
 	while (pila[0] != nullptr)
 		cout << pop(pila) << endl;
@@ -75,26 +75,32 @@ int main()
 	mostrar(pila);
 	cout << "fin mostrar pila" << endl;
 	cout << "-----------------" << endl;
-	/*
-	Nodo<string> *cola = nullptr;
-	agregar(cola, "uno"s);
-	agregar(cola, "dos"s);
-	agregar(cola, "tres"s);
-	cout << endl << "Cola (uno dos tres)" << endl;
+
+	Nodo<string> *cola[2] {};
+	string a = "uno", b = "dos", c = "tres";
+	agregar(cola, a);
+	agregar(cola, b);
+	agregar(cola, c);
+	cout << "Cola (uno dos tres)" << endl;
 	mostrar(cola);
+
 	cout << endl << "Eliminamos" << endl;
-	while (cola != nullptr)
+	while (cola[0] != nullptr)
 		cout << pop(cola) << endl;
+
 	cout << endl << "Confirmamos cola vacía:" << endl;
 	mostrar(cola);
 	cout << "fin mostrar cola" << endl;
 	cout << "-----------------" << endl;
 
-	agregar(cola, "Juan"s);
-	agregar(cola, "Pedro"s);
-	agregar(cola, "María"s);
+
+	string nombre1 = "Juan", nombre2 = "Pedro", nombre3 = "Maria";
+	agregar(cola, nombre1);
+	agregar(cola, nombre2);
+	agregar(cola, nombre3);
 	cout << endl << "Datos para la búsqueda" << endl;
 	mostrar(cola);
+
 	string nombre;
 	cout << endl << "Ingrese el nombre a buscar: ";
 	while (cin >> nombre) {
@@ -104,10 +110,10 @@ int main()
 			cout << nombre << " NO está en la lista" << endl;
 		cout << "Ingrese el nombre a buscar: ";
 	}
-
 	cin.clear(); // como force EOF debo limpiar los bits de error
 	cout << endl << "-----------------" << endl;
-	Nodo<Pizza> *lista = nullptr;
+
+	Nodo<Pizza> *lista[2] {};
 	agregar(lista, {"Muza", 4});
 	agregar(lista, {"Fugazzeta", 1});
 	agregar(lista, {"Especial", 3});
@@ -125,6 +131,6 @@ int main()
 			cout << pizzaClave.gusto << " NO está en la lista" << endl;
 		cout << "Ingrese el nombre a buscar: ";
 	}
-	*/
+
 	return EXIT_SUCCESS;
 }
