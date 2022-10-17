@@ -93,11 +93,9 @@ int main()
 	cout << "fin mostrar cola" << endl;
 	cout << "-----------------" << endl;
 
-
-	string nombre1 = "Juan", nombre2 = "Pedro", nombre3 = "Maria";
-	agregar(cola, nombre1);
-	agregar(cola, nombre2);
-	agregar(cola, nombre3);
+	agregar(cola, "Juan"s);
+	agregar(cola, "Pedro"s);
+	agregar(cola, "Maria"s);
 	cout << endl << "Datos para la búsqueda" << endl;
 	mostrar(cola);
 
