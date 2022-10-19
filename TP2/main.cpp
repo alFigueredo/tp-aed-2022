@@ -104,9 +104,9 @@ int main()
 		if (nombre == "break")
 			break;
 		if (buscar_lineal(nombre, cola, criterio_str) != nullptr)
-			cout << nombre << " El item SI está en la lista" << endl;
+			cout << "El item " << nombre << " SI está en la lista" << endl;
 		else
-			cout << nombre << " El item NO está en la lista" << endl;
+			cout << "El item " << nombre << " NO está en la lista" << endl;
 		cout << "Ingrese nuevamente el nombre a buscar: ";
 	}
 	cin.clear(); // como force EOF debo limpiar los bits de error
@@ -127,9 +127,9 @@ int main()
 			break;
 		ptrPizza = buscar_lineal(pizzaClave, lista, criterio_pizza);
 		if (ptrPizza != nullptr)
-			cout << pizzaClave.gusto << " El gusto SI está en la lista ==> " << *ptrPizza << endl;
+			cout << "El gusto " << pizzaClave.gusto << " SI está en la lista ==> " << *ptrPizza << endl;
 		else
-			cout << pizzaClave.gusto << " El gusto NO está en la lista" << endl;
+			cout << "El gusto " << pizzaClave.gusto << " NO está en la lista" << endl;
 		cout << "Ingrese otro nombre a buscar: ";
 	}
 	return EXIT_SUCCESS;
