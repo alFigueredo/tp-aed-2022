@@ -42,18 +42,17 @@ template <typename T> T pop(Lista<T>* &pila)
 	return valor;
 }
 
-template <typename T> void agregar(Nodo<T>*& cola, T valor)
+template <typename T> void agregar(Lista<T>*& lista, T valor)
 {
 	Nodo<T>* nuevo = new Nodo<T>;
 	nuevo->dato = valor;
 	nuevo->sig = nullptr;
-	if (cola == nullptr) {
-		cola = nuevo;
+	if (lista->cabeza == nullptr) {
+		lista->cabeza = nuevo;
+		lista->cola = lista->cabeza;
 	} else {
-		Nodo<T>* aux = cola;
-		while (aux->sig != nullptr) //mientras que no sea el último
-			aux = aux->sig;  //avanzo al siguiente
-		aux->sig = nuevo;
+        lista->cola->sig = nuevo;
+        lista->cola = lista->cola->sig;
 	}
 }
 
