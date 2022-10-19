@@ -74,10 +74,10 @@ int main()
 	cout << endl << "Eliminamos" << endl;
 	while (pila[0] != nullptr)
 		cout << pop(pila) << endl;
-	cout << endl << "Confirmamos pila vacía:" << endl;
+	cout << endl << "Confirmamos que la pila esta vacía: " << endl;
 	mostrar(pila);
-	cout << "fin mostrar pila" << endl;
-	cout << "-----------------" << endl;
+	cout << "Se ha llegado al final de la pila mostrada" << endl;
+	cout << "===================" << endl;
 	Nodo<string> *cola[2]{};
 	string a = "uno", b = "dos", c = "tres";
 	agregar(cola, a);
@@ -88,35 +88,35 @@ int main()
 	cout << endl << "Eliminamos" << endl;
 	while (cola[0] != nullptr)
 		cout << pop(cola) << endl;
-	cout << endl << "Confirmamos cola vacía:" << endl;
+	cout << endl << "Confirmamos que la cola esta vacía: " << endl;
 	mostrar(cola);
-	cout << "fin mostrar cola" << endl;
-	cout << "-----------------" << endl;
+	cout << "Se ha llegado al final de la cola mostrada" << endl;
+	cout << "===================" << endl;
 	agregar(cola, "Juan"s);
 	agregar(cola, "Pedro"s);
 	agregar(cola, "Maria"s);
-	cout << endl << "Datos para la búsqueda" << endl;
+	cout << endl << "Los datos necesarios para la busqueda son: " << endl;
 	mostrar(cola);
 	string nombre;
-	cout << endl << "Ingrese el nombre a buscar: ";
+	cout << endl << "Ingrese el nombre del item a buscar: ";
 	while (cin >> nombre)
 	{
 		if (nombre == "break")
 			break;
 		if (buscar_lineal(nombre, cola, criterio_str) != nullptr)
-			cout << nombre << " SI está en la lista" << endl;
+			cout << nombre << " El item SI está en la lista" << endl;
 		else
-			cout << nombre << " NO está en la lista" << endl;
-		cout << "Ingrese el nombre a buscar: ";
+			cout << nombre << " El item NO está en la lista" << endl;
+		cout << "Ingrese nuevamente el nombre a buscar: ";
 	}
 	cin.clear(); // como force EOF debo limpiar los bits de error
-	cout << endl << "-----------------" << endl;
+	cout << endl << "===================" << endl;
 	Nodo<Pizza> *lista[2]{};
 	agregar(lista, {"Muza", 4});
 	agregar(lista, {"Fugazzeta", 1});
 	agregar(lista, {"Especial", 3});
 	agregar(lista, {"Pizzaiola", 2});
-	cout << endl << "Pedidos en la lista:" << endl;
+	cout << endl << "Los pedidos de la lista son: " << endl;
 	mostrar(lista);
 	Pizza pizzaClave;
 	Pizza *ptrPizza;
@@ -127,10 +127,10 @@ int main()
 			break;
 		ptrPizza = buscar_lineal(pizzaClave, lista, criterio_pizza);
 		if (ptrPizza != nullptr)
-			cout << pizzaClave.gusto << " SI está en la lista ==> " << *ptrPizza << endl;
+			cout << pizzaClave.gusto << " El gusto SI está en la lista ==> " << *ptrPizza << endl;
 		else
-			cout << pizzaClave.gusto << " NO está en la lista" << endl;
-		cout << "Ingrese el nombre a buscar: ";
+			cout << pizzaClave.gusto << " El gusto NO está en la lista" << endl;
+		cout << "Ingrese otro nombre a buscar: ";
 	}
 	return EXIT_SUCCESS;
 }
