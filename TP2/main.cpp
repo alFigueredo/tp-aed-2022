@@ -72,9 +72,9 @@ int main()
 	while (pila->cabeza != nullptr)
 		cout << pop(pila) << endl;
 
-	cout << endl << "Confirmamos pila vacía:" << endl;
+	cout << endl << "Confirmamos que la pila este vacía:" << endl;
 	mostrar(pila);
-	cout << "fin mostrar pila" << endl;
+	cout << "Se ha llegado al final de la pila a mostrar" << endl;
 	cout << "-----------------" << endl;
 	Lista<string> *cola = new Lista <string>;
 	agregar(cola, "uno"s);
@@ -85,23 +85,23 @@ int main()
 	cout << endl << "Eliminamos" << endl;
 	while (cola->cabeza != nullptr)
 		cout << pop(cola) << endl;
-	cout << endl << "Confirmamos cola vacía:" << endl;
+	cout << endl << "Confirmamos que la cola este vacía:" << endl;
 	mostrar(cola);
-	cout << "fin mostrar cola" << endl;
+	cout << "Se ha llegado al final de la cola a mostrar" << endl;
 	cout << "-----------------" << endl;
 	agregar(cola, "Juan"s);
 	agregar(cola, "Pedro"s);
 	agregar(cola, "Maria"s);
-	cout << endl << "Datos para la búsqueda" << endl;
+	cout << endl << "Los datos utilizados para la búsqueda son: " << endl;
 	mostrar(cola);
 	string nombre;
 	cout << endl << "Ingrese el nombre a buscar: ";
 	while (cin >> nombre) {
 		if (buscar_lineal(nombre, cola, criterio_str) != nullptr)
-			cout << nombre << " SI está en la lista" << endl;
+			cout << nombre << " SI se encuentra en está lista" << endl;
 		else
-			cout << nombre << " NO está en la lista" << endl;
-		cout << "Ingrese el nombre a buscar: ";
+			cout << nombre << " NO se encuentra en está lista" << endl;
+		cout << "Ingrese otro nombre a buscar: ";
 	}
 	cin.clear(); // como force EOF debo limpiar los bits de error
 	cout << endl << "-----------------" << endl;
@@ -118,10 +118,10 @@ int main()
 	while (cin >> pizzaClave.gusto) {
 		ptrPizza = buscar_lineal(pizzaClave, lista, criterio_pizza);
 		if (ptrPizza != nullptr)
-			cout << pizzaClave.gusto << " SI está en la lista ==> " << *ptrPizza << endl;
+			cout << "El gusto " << pizzaClave.gusto << " SI se encuentra en está lista ==> " << *ptrPizza << endl;
 		else
-			cout << pizzaClave.gusto << " NO está en la lista" << endl;
-		cout << "Ingrese el nombre a buscar: ";
+			cout << "El gusto " << pizzaClave.gusto << " NO se encuentra en está lista " << endl;
+		cout << "Ingrese nuevamente un nombre a buscar: ";
 	}
 	return EXIT_SUCCESS;
 }
