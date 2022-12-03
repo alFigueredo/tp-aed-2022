@@ -4,6 +4,7 @@ using namespace std;
 
 template <typename T> struct Nodo {
 	T dato; // valor que contiene el nodo
+	Nodo<T>* ant; // puntero al nodo anterior
 	Nodo<T>* sig; // puntero al siguiente nodo
 };
 
@@ -16,7 +17,10 @@ template <typename T> void push(Lista<T>* &pila, T valor)
 {
 	Nodo<T> *nuevo = new Nodo<T>;
 	nuevo->dato = valor;
+	nuevo->ant = nullptr;
 	nuevo->sig = pila->cabeza;
+	if (pila->cabeza)
+		pila->cabeza->ant = nuevo;
 	pila->cabeza = nuevo;
 	if (pila->cola==nullptr)
 		pila->cola = pila->cabeza;
@@ -48,11 +52,13 @@ template <typename T> void agregar(Lista<T>*& lista, T valor)
 	nuevo->sig = nullptr;
 	if (lista->cabeza == nullptr)
 	{
+		nuevo->ant = nullptr;
 		lista->cabeza = nuevo;
 		lista->cola = lista->cabeza;
 	}
 	else
 	{
+		nuevo->ant = lista->cola;
 		lista->cola->sig = nuevo;
 		lista->cola = lista->cola->sig;
 	}
