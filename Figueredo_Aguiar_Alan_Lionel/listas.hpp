@@ -38,9 +38,7 @@ template <typename T> T pop(Lista<T>* &pila)
 	pila->cabeza = pila->cabeza->sig;
 	delete aux_elim1;
 	if (pila->cabeza==nullptr) {
-		Nodo<T>* aux_elim2 = pila->cola;
 		pila->cola = pila->cabeza;
-		delete aux_elim2;
 	}
 	return valor;
 }
